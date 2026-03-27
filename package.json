@@ -1,0 +1,23 @@
+{
+  "name": "ai-code-review",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Code Review Monorepo",
+  "workspaces": [
+    "extension",
+    "backend",
+    "shared"
+  ],
+  "scripts": {
+    "build:shared": "npm run build --workspace=shared",
+    "dev": "npm run build:shared && concurrently \"npm run dev --workspace=extension\" \"npm run dev --workspace=backend\"",
+    "extension": "npm run build:shared && npm run dev --workspace=extension",
+    "backend": "npm run build:shared && npm run dev --workspace=backend",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "build": "npm run build:shared && npm run build --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

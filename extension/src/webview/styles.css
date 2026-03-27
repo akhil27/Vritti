@@ -1,0 +1,16 @@
+/* Webview styles placeholder */
+body {
+  font-family: var(--vscode-font-family);
+  background-color: var(--vscode-editor-background);
+  color: var(--vscode-editor-foreground);
+}
+button {
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+}
+button:hover {
+  background-color: var(--vscode-button-hoverBackground);
+}
